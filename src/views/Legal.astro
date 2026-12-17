@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLang, usePages } from '../i18n/utils';
+const { kind } = Astro.props as { kind: 'privacy' | 'terms' };
+const lang = getLang(Astro.url);
+const d = usePages(lang)[kind];
+---
+<BaseLayout title={d.meta.title} description={d.meta.description}>
+  <article class="section max-w-3xl">
+    <h1 class="text-4xl font-bold text-olive-900">{d.title}</h1>
+    <p class="mt-3 rounded-xl bg-gold-100 px-4 py-3 text-sm text-gold-700">{d.draft}</p>
+    {d.sections.map((s) => (
+      <section class="mt-8">
+        <h2 class="text-xl font-bold">{s.t}</h2>
+        <p class="mt-2 leading-relaxed text-muted">{s.d}</p>
+      </section>
+    ))}
+  </article>
+</BaseLayout>

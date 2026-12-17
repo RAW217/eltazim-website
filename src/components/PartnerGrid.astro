@@ -1,0 +1,28 @@
+---
+import partners from '../data/partners.json';
+import { getLang, useT } from '../i18n/utils';
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const icon: Record<string, string> = { cafe: '☕', gym: '🏋️', restaurant: '🍽️', store: '🛍️' };
+---
+<section id="rewards" class="bg-olive-50">
+  <div class="section">
+    <p class="eyebrow">{t.rewards.eyebrow}</p>
+    <h2 class="h2 max-w-2xl">{t.rewards.title}</h2>
+    <p class="mt-4 inline-block points !text-base">{t.rewards.example}</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {partners.map((p) => (
+        <li class="rounded-3xl border border-line bg-white p-5">
+          <div class="flex items-center justify-between">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-olive-100 text-2xl" aria-hidden="true">{icon[p.type]}</span>
+            <span class="rounded-full border border-line px-2 py-0.5 text-xs text-muted">{t.rewards.badge}</span>
+          </div>
+          <h3 class="mt-4 font-bold">{p.name[lang]}</h3>
+          <p class="mt-1 text-sm text-muted">{p.offer[lang]}</p>
+          <p class="points mt-4 inline-block">{p.points} {t.rewards.need}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 text-sm text-muted">{t.rewards.disclaimer}</p>
+  </div>
+</section>

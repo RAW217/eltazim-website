@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "title": "ELTAZIM | Keep your habits, earn real rewards",
+    "description": "A daily habit app that gives you points for hitting your goals, which you redeem for coffee and discounts from shops near you in Oman."
+  },
+  "brand": { "name": "ELTAZIM", "tag": "التزم" },
+  "nav": {
+    "how": "How it works",
+    "rewards": "Rewards",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "partners": "Become a partner",
+    "about": "About",
+    "menu": "Menu",
+    "langLabel": "ع",
+    "langName": "العربية"
+  },
+  "cta": {
+    "waitlist": "Join the waitlist",
+    "download": "Get the app",
+    "short": "Join now",
+    "appStore": "App Store",
+    "googlePlay": "Google Play",
+    "email": "Your email",
+    "submit": "Join the list",
+    "sending": "Sending...",
+    "success": "You're in! We'll contact you at launch.",
+    "error": "Couldn't send, please try again.",
+    "invalid": "Enter a valid email address."
+  },
+  "hero": {
+    "eyebrow": "The habit and rewards app for Oman",
+    "title": "Keep your habits. Earn your coffee.",
+    "sub": "Hit your daily goals: exercise, study, sleep early. Collect points and redeem them for real rewards from shops near you.",
+    "note": "Coming soon to Ibri and nearby"
+  },
+  "phone": {
+    "streak": "7-day streak",
+    "points": "pts",
+    "today": "Today's habits",
+    "habits": ["Walk 30 minutes", "Study 2 hours", "Sleep before 11 pm"],
+    "reward": "Free coffee",
+    "placeholder": "Illustrative mockup — to be replaced with a real screenshot"
+  },
+  "problem": {
+    "title": "Started a new habit and dropped it after a week?",
+    "text": "It's not your willpower. Nobody rewards you when you stick with it. A chart isn't enough; you need a real reason to keep going."
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Three simple steps",
+    "steps": [
+      { "t": "Set your goal", "d": "Pick a habit: exercise, study, early sleep or less screen time." },
+      { "t": "Show up and collect points", "d": "Every day you stick to it adds points, and a streak multiplies them." },
+      { "t": "Redeem a reward", "d": "Turn points into coffee, a discount or a free item at a partner shop." }
+    ],
+    "counter": "points this week",
+    "more": "Try the simulator"
+  },
+  "rewards": {
+    "eyebrow": "Rewards from our partners",
+    "title": "Real rewards from shops nearby",
+    "example": "500 points = a free coffee",
+    "disclaimer": "Partners shown are illustrative examples for the demo.",
+    "badge": "Example",
+    "need": "pts"
+  },
+  "why": {
+    "eyebrow": "Why ELTAZIM",
+    "title": "Habit trackers show numbers. We give you a reward.",
+    "left": { "t": "A typical habit tracker", "items": ["A progress chart", "Motivation from willpower alone", "Nothing tangible for sticking with it"] },
+    "right": { "t": "ELTAZIM", "items": ["A progress chart", "Points for every day you commit", "A real reward from a shop near you"] }
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "A plan that fits you",
+    "soon": "Soon",
+    "currency": "OMR",
+    "best": "Best for students",
+    "note": "Final prices are being prepared (TODO).",
+    "plans": [
+      { "id": "free", "name": "Free", "price": "0", "per": "", "features": ["A limited number of habits", "Collect points", "Limited redemption"], "highlight": false },
+      { "id": "monthly", "name": "Monthly", "price": null, "per": "/ month", "features": ["Unlimited habits", "All rewards", "Detailed stats"], "highlight": false },
+      { "id": "yearly", "name": "Yearly", "price": null, "per": "/ year", "features": ["Everything in Monthly", "Discount for the full year", "Special student offer"], "highlight": true }
+    ]
+  },
+  "partnerBand": {
+    "title": "Own a café or a gym? Get committed customers.",
+    "text": "Join our reward partners and get customers walking in every day.",
+    "btn": "Become a partner"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions you may have",
+    "all": "All questions",
+    "items": [
+      { "q": "Is my data safe?", "a": "We ask for minimal permissions. The app may read health or screen-time data only with your consent, and we never sell your data." },
+      { "q": "Do points expire?", "a": "The validity period will be set at launch, and we'll notify you before any points expire." },
+      { "q": "How do I redeem points?", "a": "Pick a reward from a partner shop, then show the redemption code to staff when you visit." },
+      { "q": "Can I cancel my subscription?", "a": "Yes, anytime from the app settings, with no extra fees." }
+    ]
+  },
+  "final": {
+    "title": "Start your next habit today",
+    "text": "Leave your email to be among the first users at launch.",
+    "social": "Get in touch"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "rights": "University project — UNEP2109, University of Technology and Applied Sciences (UTAS)",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "instagram": "Instagram",
+    "tiktok": "TikTok"
+  }
+}

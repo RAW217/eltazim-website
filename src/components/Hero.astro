@@ -1,0 +1,29 @@
+---
+import PhoneFrame from './PhoneFrame.astro';
+import { getLang, useT, href } from '../i18n/utils';
+import { APP_LIVE, STORE_LINKS } from '../config';
+const lang = getLang(Astro.url);
+const t = useT(lang);
+---
+<section class="relative overflow-hidden bg-gradient-to-b from-olive-50 to-paper">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:min-h-[calc(100svh-4rem)] md:grid-cols-2 md:py-20">
+    <div>
+      <p class="eyebrow rise">{t.hero.eyebrow}</p>
+      <h1 class="text-4xl font-bold leading-[1.25] text-olive-900 sm:text-5xl lg:text-6xl">{t.hero.title}</h1>
+      <p class="rise rise-3 mt-5 max-w-xl text-lg leading-relaxed text-muted">{t.hero.sub}</p>
+      <div class="rise rise-3 mt-8 flex flex-wrap gap-3">
+        {APP_LIVE ? (
+          <>
+            <a href={STORE_LINKS.appStore} class="btn btn-primary">{t.cta.appStore}</a>
+            <a href={STORE_LINKS.googlePlay} class="btn btn-primary">{t.cta.googlePlay}</a>
+          </>
+        ) : (
+          <a href="#join" class="btn btn-primary">{t.cta.waitlist}</a>
+        )}
+        <a href="#how" class="btn btn-ghost">{t.nav.how}</a>
+      </div>
+      <p class="rise rise-3 mt-4 text-sm text-muted">{t.hero.note}</p>
+    </div>
+    <div class="rise rise-2 flex justify-center"><PhoneFrame /></div>
+  </div>
+</section>

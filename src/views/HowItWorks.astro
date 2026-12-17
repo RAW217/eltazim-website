@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLang, usePages } from '../i18n/utils';
+const lang = getLang(Astro.url);
+const h = usePages(lang).how;
+const s = h.sim;
+const nf = lang === 'ar' ? 'ar-OM' : 'en-US';
+---
+<BaseLayout title={h.meta.title} description={h.meta.description}>
+  <section class="bg-gradient-to-b from-olive-50 to-paper">
+    <div class="section !pb-10">
+      <p class="eyebrow">{h.eyebrow}</p>
+      <h1 class="max-w-3xl text-4xl font-bold leading-tight text-olive-900 md:text-5xl">{h.title}</h1>
+    </div>
+  </section>
+
+  <section class="section !pt-6">
+    <ol class="grid gap-5 md:grid-cols-3">
+      {h.steps.map((x, i) => (
+        <li class="rounded-3xl border border-line bg-white p-6">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-olive-700 text-lg font-bold text-white">{i + 1}</span>
+          <h2 class="mt-4 text-xl font-bold">{x.t}</h2>
+          <p class="mt-2 leading-relaxed text-muted">{x.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="bg-olive-50">
+    <div class="section">
+      <h2 class="h2">{h.habitsTitle}</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {h.habits.map((x) => (
+          <li class="rounded-3xl border border-line bg-white p-5 text-center">
+            <span class="text-3xl" aria-hidden="true">{x.icon}</span>
+            <p class="mt-3 font-bold">{x.n}</p>
+            <p class="points mt-2 inline-block">{x.pts} {s.base}</p>
+          </li>
+        ))}
+      </ul>
+      <h2 class="mt-14 text-2xl font-bold">{h.calcTitle}</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-muted">{h.calc}</p>
+    </div>
+  </section>
+
+  <section class="section max-w-3xl" id="simulator">
+    <h2 class="h2">{s.title}</h2>
+    <div id="sim" data-locale={nf} data-reach={s.reach} data-weeks={s.weeks} data-already={s.already} class="mt-8 rounded-3xl border border-line bg-white p-6 md:p-8">
+      <fieldset>
+        <legend class="mb-3 text-sm font-semibold">{s.habit}</legend>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {h.habits.map((x, i) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="habit" value={x.pts} checked={i === 0} class="peer sr-only" />
+              <span class="flex flex-col items-center gap-1 rounded-2xl border border-line px-2 py-3 text-center text-sm transition-colors peer-checked:border-olive-700 peer-checked:bg-olive-50 peer-checked:font-bold peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-gold-400">
+                <span class="text-2xl" aria-hidden="true">{x.icon}</span>{x.n}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="mt-6">
+        <label for="days" class="mb-2 flex justify-between text-sm font-semibold">
+          <span>{s.days}</span><span><output id="days-out">5</output> {s.daysUnit}</span>
+        </label>
+        <input id="days" type="range" min="1" max="7" value="5" class="w-full accent-olive-700" />
+      </div>
+
+      <div class="mt-8 rounded-2xl bg-gold-100 p-5">
+        <p class="text-sm text-gold-700">{s.total}</p>
+        <p class="mt-1 flex items-baseline gap-2"><span id="total" class="text-5xl font-bold text-gold-700 tabular-nums" aria-live="polite">0</span><span class="font-semibold text-gold-700">{s.pts}</span></p>
+        <p class="mt-2 text-sm text-gold-700">{s.bonus}: <span id="mult" class="font-bold">×1</span></p>
+        <div class="mt-4 h-2.5 rounded-full bg-white/70"><div id="bar" class="h-2.5 rounded-full bg-gold-400 transition-all duration-300" style="width:0%"></div></div>
+        <p class="mt-2 text-sm text-gold-700">{s.goal}</p>
+        <p id="eta" class="mt-1 font-semibold text-gold-700"></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.getElementById('sim');
+  if (root) {
+    const nf = new Intl.NumberFormat(root.dataset.locale);
+    const days = document.getElementById('days') as HTMLInputElement;
+    const out = document.getElementById('days-out')!;
+    const total = document.getElementById('total')!;
+    const mult = document.getElementById('mult')!;
+    const bar = document.getElementById('bar')!;
+    const eta = document.getElementById('eta')!;
+    const GOAL = 500;
+    const factor = (d: number) => (d >= 7 ? 1.5 : d >= 5 ? 1.25 : d >= 3 ? 1.1 : 1);
+    const update = () => {
+      const pts = Number((root.querySelector('input[name=habit]:checked') as HTMLInputElement).value);
+      const d = Number(days.value);
+      const f = factor(d);
+      const week = Math.round(pts * d * f);
+      out.textContent = nf.format(d);
+      total.textContent = nf.format(week);
+      mult.textContent = '×' + nf.format(f);
+      bar.style.width = Math.min(100, (week / GOAL) * 100) + '%';
+      eta.textContent = week >= GOAL
+        ? root.dataset.already!
+        : `${root.dataset.reach} ${nf.format(Math.ceil(GOAL / week))} ${root.dataset.weeks}`;
+    };
+    root.addEventListener('input', update);
+    update();
+  }
+</script>

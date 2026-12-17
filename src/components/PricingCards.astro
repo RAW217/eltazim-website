@@ -1,0 +1,29 @@
+---
+import { getLang, useT } from '../i18n/utils';
+const t = useT(getLang(Astro.url));
+const p = t.pricing;
+---
+<section id="pricing" class="section">
+  <p class="eyebrow">{p.eyebrow}</p>
+  <h2 class="h2">{p.title}</h2>
+  <div class="mt-10 grid gap-5 md:grid-cols-3">
+    {p.plans.map((pl) => (
+      <article class:list={['relative rounded-3xl border p-7', pl.highlight ? 'border-olive-700 bg-olive-700 text-white' : 'border-line bg-white']}>
+        {pl.highlight && <span class="absolute -top-3 start-6 rounded-full bg-gold-400 px-3 py-1 text-xs font-bold text-olive-900">{p.best}</span>}
+        <h3 class="text-xl font-bold">{pl.name}</h3>
+        <p class="mt-4 flex items-baseline gap-2">
+          {pl.price === null ? (
+            <span class="text-3xl font-bold">{p.soon}</span>
+          ) : (
+            <><span class="text-4xl font-bold">{pl.price}</span><span class="text-sm">{p.currency}</span></>
+          )}
+          <span class:list={['text-sm', pl.highlight ? 'text-olive-200' : 'text-muted']}>{pl.per}</span>
+        </p>
+        <ul class="mt-5 space-y-2 text-sm">
+          {pl.features.map((f) => <li class="flex gap-2"><span class:list={[pl.highlight ? 'text-gold-400' : 'text-olive-600']} aria-hidden="true">✓</span>{f}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+  <p class="mt-5 text-sm text-muted">{p.note}</p>
+</section>

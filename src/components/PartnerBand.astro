@@ -1,0 +1,14 @@
+---
+import { getLang, useT, href } from '../i18n/utils';
+const lang = getLang(Astro.url);
+const t = useT(lang);
+---
+<section class="bg-olive-700 text-white">
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-14 md:flex-row md:items-center">
+    <div class="max-w-2xl">
+      <h2 class="text-2xl font-bold leading-snug md:text-4xl">{t.partnerBand.title}</h2>
+      <p class="mt-3 text-olive-100">{t.partnerBand.text}</p>
+    </div>
+    <a href={href(lang, '/partners')} class="btn btn-light shrink-0">{t.partnerBand.btn}</a>
+  </div>
+</section>

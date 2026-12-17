@@ -1,0 +1,14 @@
+---
+// TODO: placeholder logo — replace with the team's approved SVG.
+const { light = false } = Astro.props;
+---
+<span class="inline-flex items-center gap-2" dir="ltr">
+  <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+    <path d="M17 3a14 14 0 1 1-9.9 4.1" stroke={light ? '#fff' : '#444f19'} stroke-width="3" stroke-linecap="round" />
+    <path d="M10.5 17.5l4.5 4.5 8.5-9.5" stroke="#f2b84b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span class:list={['text-lg font-bold tracking-wide', light ? 'text-white' : 'text-olive-800']}>ELTAZIM</span>
+    <span class:list={['mt-0.5 text-[11px] font-medium', light ? 'text-olive-200' : 'text-muted']}>التزم</span>
+  </span>
+</span>

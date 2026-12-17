@@ -1,0 +1,28 @@
+---
+import Logo from './Logo.astro';
+import { getLang, useT, href } from '../i18n/utils';
+import { CONTACT } from '../config';
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const social = [
+  { l: t.footer.instagram, h: CONTACT.instagram },
+  { l: t.footer.tiktok, h: CONTACT.tiktok },
+  { l: t.footer.whatsapp, h: CONTACT.whatsapp },
+  { l: t.footer.email, h: `mailto:${CONTACT.email}` },
+];
+---
+<footer class="bg-olive-900 text-olive-100">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-start md:justify-between">
+    <div class="max-w-sm">
+      <Logo light />
+      <p class="mt-4 text-sm leading-relaxed text-olive-200">{t.footer.rights}</p>
+    </div>
+    <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
+      {social.map((s) => <a href={s.h} class="hover:text-white" rel="noopener">{s.l}</a>)}
+    </div>
+    <div class="flex gap-6 text-sm">
+      <a href={href(lang, '/privacy')} class="hover:text-white">{t.footer.privacy}</a>
+      <a href={href(lang, '/terms')} class="hover:text-white">{t.footer.terms}</a>
+    </div>
+  </div>
+</footer>

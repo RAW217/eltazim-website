@@ -1,0 +1,10 @@
+---
+import { getLang, useT } from '../i18n/utils';
+const t = useT(getLang(Astro.url));
+---
+<section class="bg-olive-800 text-white">
+  <div class="mx-auto max-w-3xl px-5 py-20 text-center md:py-28">
+    <h2 class="text-3xl font-bold leading-snug md:text-5xl">{t.problem.title}</h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-olive-100">{t.problem.text}</p>
+  </div>
+</section>

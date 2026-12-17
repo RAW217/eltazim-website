@@ -1,0 +1,6 @@
+[
+  { "id": "cafe", "type": "cafe", "city": "ibri", "name": { "ar": "مقهى المثال", "en": "Example Café" }, "offer": { "ar": "قهوة مجانية", "en": "Free coffee" }, "points": 500 },
+  { "id": "gym", "type": "gym", "city": "ibri", "name": { "ar": "نادي المثال الرياضي", "en": "Example Gym" }, "offer": { "ar": "حصة تدريب مجانية", "en": "Free training session" }, "points": 800 },
+  { "id": "rest", "type": "restaurant", "city": "ibri", "name": { "ar": "مطعم المثال", "en": "Example Restaurant" }, "offer": { "ar": "خصم ٢٠٪ على الوجبة", "en": "20% off your meal" }, "points": 600 },
+  { "id": "shop", "type": "store", "city": "buraimi", "name": { "ar": "متجر المثال", "en": "Example Store" }, "offer": { "ar": "خصم ١٠٪", "en": "10% discount" }, "points": 400 }
+]

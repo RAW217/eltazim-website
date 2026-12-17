@@ -1,0 +1,104 @@
+{
+  "partners": {
+    "meta": { "title": "Become a partner | ELTAZIM", "description": "Join ELTAZIM's reward partners and welcome committed customers to your shop." },
+    "eyebrow": "For partners",
+    "title": "Bring ELTAZIM customers to your shop",
+    "sub": "A café, gym, restaurant or store? Offer a simple reward and get customers who walk in because they hit their goals.",
+    "whyTitle": "Why join?",
+    "why": [
+      { "t": "New customers", "d": "Nearby users looking for a place to redeem their points." },
+      { "t": "Cost tied to results", "d": "You only give the reward when the customer actually visits." },
+      { "t": "Higher loyalty", "d": "A customer who earned their points returns and shares the experience." }
+    ],
+    "howTitle": "How do customers reach you?",
+    "how": ["Your reward is listed in the app (e.g. a free coffee for 500 points)", "The customer collects points and picks your reward", "They visit and show the redemption code, and you hand over the reward"],
+    "plansTitle": "Partnership packages",
+    "plansNote": "Details and prices are being prepared (TODO).",
+    "plans": [
+      { "n": "Basic", "d": "Listing in the rewards directory" },
+      { "n": "Featured", "d": "Prominent placement and nearby customer notifications" }
+    ],
+    "stepsTitle": "How to join",
+    "steps": ["Send your shop details", "We contact you to agree on the reward", "You appear in the app and customers start arriving"],
+    "formTitle": "Become a partner form",
+    "form": {
+      "shop": "Shop name", "type": "Shop type", "city": "City", "contact": "Contact person", "phone": "Phone number", "submit": "Send request",
+      "types": { "cafe": "Café", "gym": "Gym", "restaurant": "Restaurant", "store": "Store", "other": "Other" },
+      "ok": "Request received! We'll contact you soon.", "err": "Couldn't send, please try again.", "wait": "Sending..."
+    }
+  },
+  "about": {
+    "meta": { "title": "About | ELTAZIM", "description": "The story, vision, mission and team behind ELTAZIM." },
+    "eyebrow": "About the project",
+    "title": "We help people stay committed, and reward them for it",
+    "problem": { "t": "The problem", "d": "Many people start good habits and drop them for lack of motivation, and current habit trackers offer nothing tangible." },
+    "solution": { "t": "The solution", "d": "A simple app that turns daily commitment into points redeemable for real rewards from nearby partner shops." },
+    "vision": { "t": "Vision", "d": "To be the leading habit and rewards platform in Oman." },
+    "mission": { "t": "Mission", "d": "To motivate people to reach their goals through a simple app and real rewards from local partnerships." },
+    "model": { "t": "Business model", "d": "A monthly or yearly subscription at a fair price, plus partnership and promotion fees from shops." },
+    "market": { "t": "Market and audience", "d": "Starting in Ibri and nearby, then the rest of the governorates, targeting university students, employees and young people." },
+    "teamTitle": "The team",
+    "team": [
+      { "n": "Mahmood Mohammed Al Shuaili", "r": "Team member" },
+      { "n": "Abdu Al Dhaher Khamis Suliyman Al Salhi", "r": "Team member" }
+    ],
+    "courseTitle": "University course",
+    "course": "A UNEP2109 (Entrepreneurship, Creativity and Innovation) project at the University of Technology and Applied Sciences (UTAS). Team 7, Section 6. Lecturer: Syed Akram Pasha."
+  },
+  "how": {
+    "meta": { "title": "How it works | ELTAZIM", "description": "See ELTAZIM's steps, habit types and how points are calculated, and try the simulator." },
+    "eyebrow": "How it works",
+    "title": "From habit to reward",
+    "steps": [
+      { "t": "Set your goal", "d": "Pick one or more habits and decide how often you want to do them each week." },
+      { "t": "Show up and collect points", "d": "Log your progress daily. Every check-in adds points, and a streak gives you a multiplier." },
+      { "t": "Redeem a reward", "d": "Pick a reward at a nearby partner shop and show the redemption code when you visit." }
+    ],
+    "habitsTitle": "Habit types",
+    "calcTitle": "How are points calculated?",
+    "calc": "Each habit has fixed daily points. A 3-day streak gives ×1.1, 5 days ×1.25, and 7 days ×1.5. (Illustrative values for the demo)",
+    "sim": {
+      "title": "Try the simulator",
+      "habit": "Pick a habit",
+      "days": "Days you stick to it this week",
+      "daysUnit": "days",
+      "base": "pts / day",
+      "bonus": "Streak multiplier",
+      "total": "Your points this week",
+      "pts": "pts",
+      "goal": "Free coffee = 500 points",
+      "reach": "You'd earn your coffee in about",
+      "weeks": "weeks",
+      "already": "This week's points are enough for a coffee!"
+    },
+    "habits": [
+      { "id": "exercise", "icon": "🏃", "n": "Exercise", "pts": 20 },
+      { "id": "study", "icon": "📚", "n": "Study", "pts": 15 },
+      { "id": "sleep", "icon": "🌙", "n": "Sleep early", "pts": 15 },
+      { "id": "screen", "icon": "📵", "n": "Less screen time", "pts": 10 }
+    ]
+  },
+  "privacy": {
+    "meta": { "title": "Privacy | ELTAZIM", "description": "ELTAZIM's draft privacy policy." },
+    "title": "Privacy policy",
+    "draft": "Draft text for a university project; it will be reviewed before any real launch.",
+    "sections": [
+      { "t": "What we collect", "d": "Form data you send (email, shop details, phone number), used only to contact you." },
+      { "t": "Health and screen-time data", "d": "The app may read health or screen-time data to track your habits, only with your explicit permission, which you can withdraw anytime." },
+      { "t": "Sharing", "d": "We don't sell your data. We use a third-party service solely to deliver form submissions." },
+      { "t": "Contact", "d": "For questions about your data, reach us through the contact links in the site footer." }
+    ]
+  },
+  "terms": {
+    "meta": { "title": "Terms | ELTAZIM", "description": "ELTAZIM's draft terms and conditions." },
+    "title": "Terms and conditions",
+    "draft": "Draft text for a university project; it will be reviewed before any real launch.",
+    "sections": [
+      { "t": "Nature of the site", "d": "This site is an introductory showcase for a student project; the app has not launched yet." },
+      { "t": "Offers and partners", "d": "Partners, prices and offers shown are illustrative examples and may change." },
+      { "t": "Points and rewards", "d": "Points rules, validity and redemption will be defined at launch." },
+      { "t": "Changes", "d": "We may update these terms; the latest version will appear on this page." }
+    ]
+  }
+}
+

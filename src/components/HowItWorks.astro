@@ -1,0 +1,48 @@
+---
+import { getLang, useT, href } from '../i18n/utils';
+const lang = getLang(Astro.url);
+const t = useT(lang);
+---
+<section id="how" class="section">
+  <p class="eyebrow">{t.how.eyebrow}</p>
+  <h2 class="h2 max-w-2xl">{t.how.title}</h2>
+  <ol class="mt-10 grid gap-5 md:grid-cols-3">
+    {t.how.steps.map((s, i) => (
+      <li class="rounded-3xl border border-line bg-white p-6">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-olive-700 text-lg font-bold text-white">{i + 1}</span>
+        <h3 class="mt-4 text-xl font-bold">{s.t}</h3>
+        <p class="mt-2 leading-relaxed text-muted">{s.d}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gold-100 p-6">
+    <p class="flex items-baseline gap-3">
+      <span id="counter" data-target="350" class="text-5xl font-bold text-gold-700 tabular-nums">350</span>
+      <span class="font-semibold text-gold-700">{t.how.counter}</span>
+    </p>
+    <a href={href(lang, '/how-it-works')} class="btn btn-primary">{t.how.more}</a>
+  </div>
+</section>
+
+<script>
+  const el = document.getElementById('counter');
+  if (el) {
+    const target = Number(el.dataset.target);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      el.textContent = '0';
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now(), dur = 1400;
+        const tick = (now: number) => {
+          const p = Math.min((now - start) / dur, 1);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.6 });
+      io.observe(el);
+    }
+  }
+</script>
