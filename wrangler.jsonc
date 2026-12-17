@@ -1,0 +1,8 @@
+{
+  // Must match the Worker name in the Cloudflare dashboard.
+  "name": "eltazim-website",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist"
+  }
+}
